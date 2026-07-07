@@ -1,0 +1,9 @@
+variable_name,clinical_definition,data_type,allowed_values,units,role,missingness_rule,notes
+patient_id,De-identified study participant ID,string,,none,identifier,required,Use hashed or synthetic IDs only
+age_years,Age at index admission,numeric,,years,predictor,review outliers,Do not include dates of birth in public data
+sex_recorded,Recorded sex/category,categorical,"female;male;other;unknown",none,predictor,allow unknown,Use locally appropriate categories
+index_outcome,Primary outcome for model,categorical,"survived;died;readmitted;event_free",none,outcome,required,Define before analysis
+length_of_stay_days,Hospital length of stay,numeric,,days,outcome_or_secondary,review outliers,Can be transformed for skewed distribution
+diabetes_status,Diabetes status at baseline,categorical,"no_diabetes;prediabetes;diabetes;unknown",none,predictor_or_outcome,allow unknown,Specify diagnostic criteria
+surgery_type,Procedure category,categorical,,none,predictor,document coding,Use standardized procedure labels where possible
+complication_30d,Any complication within 30 days,binary,"0;1",none,outcome,required if modeled,Define follow-up window clearly
